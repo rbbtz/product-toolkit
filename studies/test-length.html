@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How long to run the test</title><meta name="description" content="Find out how long an A/B test must run before the result means anything.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap"><link rel="stylesheet" href="../src/study.css"></head>
+<body><script src="../src/models.js"></script><script src="../src/study.js"></script>
+<script>
+const axis = (g, x, y, t, a = 'center') => { g.fillStyle = '#5a616a'; g.font = '600 23px system-ui, sans-serif'; g.textAlign = a; g.fillText(t, x, y); };
+const { Test } = Models, n = (x) => x.toLocaleString('en-US');
+Study({ title: 'How long to run the test', height: 640, lede: 'Small changes need a lot of people to see. Find out before the test starts, because stopping early on a good day is how teams ship things that do nothing.',
+  controls: [{ key: 'rate', label: 'Rate today', min: 1, max: 60, value: 8, show: (v) => `${v}%` }, { key: 'lift', label: 'Smallest change worth finding', min: 2, max: 50, value: 10, show: (v) => `${v}% better` }, { key: 'day', label: 'People a day, both groups together', type: 'number', min: 1, value: 3000 }],
+  model(s) { const p = s.rate / 100, max = Math.min(0.99 / p - 1, s.lift / 100); return { people: Test.group(p, p * (1 + max)), days: Test.days(p, max, s.day), two: Test.smallest(p, s.day, 14), curve: Array.from({ length: 56 }, (_, i) => Test.smallest(p, s.day, i + 1)) }; },
+  headline: (s, r) => (r.days > 365 ? 'This test would take more than a year' : `Run it for ${r.days} ${r.days === 1 ? 'day' : 'days'} before reading the result`),
+  facts: (s, r) => [['People in each group', n(r.people)], ['What two weeks can show', `${(r.two * 100).toFixed(1)}% better or more`], ['Rate it would move to', `${(s.rate * (1 + s.lift / 100)).toFixed(1)}%`]],
+  draw(g, w, h, s, r) { const top = Math.min(1, Math.max(r.curve[3], (s.lift / 100) * 1.4)), X = (d) => 90 + (d / 56) * (w - 120), Y = (v) => h - 70 - (Math.min(v, top) / top) * (h - 110); g.fillStyle = '#eceffb'; g.beginPath(); g.moveTo(X(1), Y(r.curve[0])); r.curve.forEach((v, i) => g.lineTo(X(i + 1), Y(v))); g.lineTo(X(56), 30); g.lineTo(X(1), 30); g.fill(); g.strokeStyle = '#2a3fbf'; g.lineWidth = 6; g.beginPath(); r.curve.forEach((v, i) => g[i ? 'lineTo' : 'moveTo'](X(i + 1), Y(v))); g.stroke(); for (let d = 0; d <= 56; d += 7) axis(g, X(d), h - 28, d ? `${d / 7} wk` : ''); for (let k = 0; k <= 4; k++) axis(g, 78, Y((top * k) / 4) + 8, `${Math.round((top * k * 100) / 4)}%`, 'right'); if (r.days <= 56) { g.fillStyle = '#c2500a'; g.beginPath(); g.arc(X(r.days), Y(s.lift / 100), 14, 0, 7); g.fill(); } g.fillStyle = '#15181c'; g.font = '700 25px system-ui, sans-serif'; g.textAlign = 'right'; g.fillText('Changes you would notice', w - 50, 74); g.textAlign = 'left'; g.fillText('Changes you would miss', 110, h - 90); },
+  caption: 'The line shows the smallest change each test length can reliably show. The orange dot is your plan.',
+  note: 'For two groups of equal size, a two-sided test at the 5% level and an 80% chance of finding a real change of this size. It assumes one look at the end. A full number of weeks also evens out weekday patterns.' });
+</script></body></html>

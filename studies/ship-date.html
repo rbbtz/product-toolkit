@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>When will it ship?</title><meta name="description" content="Turn a team's recent weeks into a date range you can promise.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap"><link rel="stylesheet" href="../src/study.css"></head>
+<body><script src="../src/models.js"></script><script src="../src/study.js"></script>
+<script>
+const axis = (g, x, y, t, a = 'center') => { g.fillStyle = '#5a616a'; g.font = '600 23px system-ui, sans-serif'; g.textAlign = a; g.fillText(t, x, y); };
+const { Ship } = Models, parse = (t) => t.split(/[,\s]+/).filter(Boolean).map(Number).filter((x) => Number.isFinite(x) && x >= 0);
+const START = new Date(), day = (w) => new Date(START.getTime() + w * 6048e5).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+Study({ title: 'When will it ship?', height: 640, lede: 'One date is a guess. The team\'s own recent weeks can give a range, and a range is something a customer can plan around.',
+  controls: [{ key: 'left', label: 'Items left', type: 'number', min: 1, max: 5000, value: 42 }, { key: 'history', label: 'Items finished in each recent week', type: 'text', value: '4, 7, 3, 6, 0, 8, 5, 4' }, { key: 'grow', label: 'New items added each week', min: 0, max: 6, step: 0.5, value: 1 }],
+  model: (s) => Ship.run({ left: s.left, history: parse(s.history), grow: s.grow }),
+  headline: (s, r) => (!r ? 'Enter at least one week with finished work' : r.at(0.85) >= 260 ? 'At this pace, new work arrives faster than it gets done' : `Promise ${day(r.at(0.85))}. Hope for ${day(r.at(0.5))}.`),
+  facts: (s, r) => (!r ? [] : [['Even odds', `${r.at(0.5)} weeks`], ['85 in 100', `${r.at(0.85)} weeks`], ['95 in 100', `${r.at(0.95)} weeks`], ['Dividing by the average', `${(() => { const h = parse(s.history), a = h.reduce((x, y) => x + y, 0) / h.length - s.grow; return a > 0 ? `${Math.ceil(s.left / a)} weeks` : 'Never'; })()}`]]),
+  draw(g, w, h, s, r) { if (!r) return; const lo = r.weeks[0], hi = Math.max(r.at(0.995), lo + 5), bins = Array.from({ length: hi - lo + 1 }, (_, i) => r.weeks.filter((x) => x === lo + i).length), top = Math.max(...bins), bw = (w - 60) / bins.length, sure = r.at(0.85); bins.forEach((c, i) => { const x = 30 + i * bw, y = (c / top) * (h - 130), k = lo + i; g.fillStyle = k <= sure ? '#2a3fbf' : '#c9cfee'; g.fillRect(x + 2, h - 70 - y, bw - 4, y); if (bins.length < 20 || i % Math.ceil(bins.length / 14) === 0) axis(g, x + bw / 2, h - 32, k); }); const x = 30 + (sure - lo + 1) * bw; g.strokeStyle = '#c2500a'; g.lineWidth = 5; g.beginPath(); g.moveTo(x, 20); g.lineTo(x, h - 70); g.stroke(); },
+  caption: 'Weeks from today across 5,000 runs. The orange line marks where 85 in 100 are finished.',
+  note: 'Each run draws from your past weeks at random until the work is done. It assumes the coming weeks look like the recent ones. Leave a bad week in the list, because bad weeks happen again.' });
+</script></body></html>
