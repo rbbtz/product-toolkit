@@ -1,0 +1,12 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const M = require('../src/models.js');
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} is not within ${e} of ${b}`);
+test('normal curve matches published values', () => { near(M.below(1.96), 0.975, 1e-4); near(M.cut(0.975), 1.95996, 1e-3); near(M.cut(0.8), 0.84162, 1e-3); });
+test('sample size matches the textbook answer', () => near(M.Test.group(0.1, 0.12), 3841, 3));
+test('a simulated test of that size finds the change about 80% of the time', () => { const r = M.random(2), n = M.Test.group(0.1, 0.13); let hit = 0; for (let k = 0; k < 600; k++) { let a = 0, b = 0; for (let i = 0; i < n; i++) { a += r() < 0.1; b += r() < 0.13; } const p = (a + b) / (2 * n), z = (b - a) / n / Math.sqrt((2 * p * (1 - p)) / n); if (Math.abs(z) > 1.96) hit++; } near(hit / 600, 0.8, 0.05); });
+test('the smallest visible change takes exactly the time allowed', () => { const s = M.Test.smallest(0.05, 2000, 14); near(M.Test.days(0.05, s, 2000), 14, 1); });
+test('steady work gives one certain date', () => { const s = M.Ship.run({ left: 20, history: [5, 5, 5] }); assert.equal(s.at(0.05), 4); assert.equal(s.at(0.95), 4); assert.equal(M.Ship.run({ left: 5, history: [0, 0] }), null); });
+test('losing exactly the limit leaves profit unchanged', () => { const l = M.Price.limit(50, 10, 0.2); near(M.Price.profit(50, 10, 0.2, l, 1000), M.Price.profit(50, 10, 0, 0, 1000), 1e-6); });
+test('mix and behavior add up to the whole change', () => { const rows = [{ people1: 800, rate1: 60, people2: 500, rate2: 63 }, { people1: 200, rate1: 25, people2: 900, rate2: 28 }], s = M.Mix.split(rows); near(s.behavior + s.mix, s.b - s.a, 1e-12); assert.ok(s.b < s.a && s.behavior > 0); });
+test('Erlang C matches a known case', () => { near(M.Queue.wait(60, 1, 2).waits, 1 / 3, 1e-9); near(M.Queue.wait(30, 1, 1).waits, 0.5, 1e-9); assert.equal(M.Queue.wait(60, 2, 2), null); });
