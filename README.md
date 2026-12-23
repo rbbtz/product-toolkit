@@ -4,7 +4,7 @@
 
 [Open the live page](https://rbbtz.github.io/product-toolkit/)
 
-![Gallery of five calculators](docs/screenshot.png)
+![Five tools: a wall planner, a storm forecast, a price tag, water tanks and a waiting line](docs/screenshot.png)
 
 Small calculators for questions that come up in product work. The headline is the answer, and it changes as you move the inputs. Sample numbers are invented. Nothing you type leaves your browser.
 
@@ -21,6 +21,25 @@ Small calculators for questions that come up in product work. The headline is th
 ## Who it is for
 
 A product manager who needs a defensible answer today and does not have an analyst free.
+
+## How the design works
+
+Each tool borrows an object that already explains the idea:
+
+- **Test length** is a wall planner with the end date circled
+- **Ship date** is a storm forecast, with a cone that widens
+- **Price change** is a price tag beside one hundred customers
+- **Retention** is two water tanks
+- **Support staffing** is a row of desks and the line in front of them
+
+Each one also has starting points, a tray for comparing results and a link that holds the settings. Four of them write a note to paste into a document. The support tool downloads a schedule for the day.
+
+## What else they do
+
+- The test tool reads a finished test and gives the likely range of the change
+- The ship date tool says how much work to cut to hit a date
+- The price tool compares six raises side by side
+- The support tool plays out one random hour
 
 ## Decisions
 
