@@ -4,6 +4,8 @@
 
 [Open the live page](https://rbbtz.github.io/product-toolkit/)
 
+[![Test](https://github.com/rbbtz/product-toolkit/actions/workflows/test.yml/badge.svg)](https://github.com/rbbtz/product-toolkit/actions/workflows/test.yml)
+
 ![Five tools: a wall planner, a storm forecast, a price tag, water tanks and a waiting line](docs/screenshot.png)
 
 Small calculators for questions that come up in product work. The headline is the answer, and it changes as you move the inputs. Sample numbers are invented. Nothing you type leaves your browser.
@@ -70,7 +72,25 @@ Open `index.html` in a browser. There is nothing to install.
 ```
 git clone https://github.com/rbbtz/product-toolkit
 cd product-toolkit
-node --test
+npm test
+```
+
+## Quality checks
+
+GitHub Actions runs these on every change:
+
+| Check | Tool |
+|---|---|
+| Code style and common mistakes | [Biome](https://biomejs.dev) |
+| Calculations | Node's built-in test runner |
+| Every page in a real browser, at desktop and phone size | [Playwright](https://playwright.dev) |
+| Accessibility rules, WCAG 2.1 AA | [axe](https://github.com/dequelabs/axe-core) |
+
+```
+npm install
+npm run lint
+npm test
+npm run e2e
 ```
 
 ## About
