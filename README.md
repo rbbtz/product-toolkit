@@ -26,15 +26,7 @@ A product manager who needs a defensible answer today and does not have an analy
 
 ## How the design works
 
-Each tool borrows an object that already explains the idea:
-
-- **Test length** is a wall planner with the end date circled
-- **Ship date** is a storm forecast, with a cone that widens
-- **Price change** is a price tag beside one hundred customers
-- **Retention** is two water tanks
-- **Support staffing** is a row of desks and the line in front of them
-
-Each one also has starting points, a tray for comparing results and a link that holds the settings. Four of them write a note to paste into a document. The support tool downloads a schedule for the day.
+The set takes its cue from 1920s exhibition posters: black, red, yellow and blue bars, a turned block and tall condensed type. The headline is the answer, so it gets the largest type on the page. Each tool owns one poster color. Big Shoulders sets the headlines and Sofia Sans sets everything else.
 
 ## What else they do
 
