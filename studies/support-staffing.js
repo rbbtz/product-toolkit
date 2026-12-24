@@ -1,6 +1,6 @@
-const txt = (g, t, x, y, size = 24, a = 'left', c = '#3b1035', w = 600) => {
+const txt = (g, t, x, y, size = 24, a = 'left', c = '#111111', w = 600) => {
   g.fillStyle = c;
-  g.font = `${w} ${size}px "Baloo 2", sans-serif`;
+  g.font = `${w} ${size}px "Sofia Sans", sans-serif`;
   g.textAlign = a;
   g.fillText(t, x, y);
 };
@@ -14,7 +14,7 @@ const SHAPES = {
   },
   hour = (i) => `${((i + 8) % 12) + 1} ${i < 3 ? 'a.m.' : 'p.m.'}`;
 const SKIN = ['#8d5a3b', '#c98f6b', '#5b3a29', '#e0ae8c', '#a86f4c'],
-  TOPC = ['#c2185b', '#3a6ea5', '#e08a1e', '#4d8b4f', '#7a4aa0'];
+  TOPC = ['#d7141a', '#1746d1', '#ffcf00', '#19a35b', '#1746d1'];
 const person = (g, x, y, k, z = 1) => {
   g.fillStyle = TOPC[k % 5];
   g.beginPath();
@@ -135,7 +135,7 @@ Study({
     );
   },
   caption:
-    'Desks along the top, and the line below. Gray desks are free. The chart shows the average wait for each team size, with yours in pink.',
+    'Desks along the top, and the line below. Gray desks are free. The chart shows the average wait for each team size, with yours in red.',
   note: 'Uses the Erlang C formula, the standard for staffing call centers. It assumes calls arrive at random, nobody hangs up and one person helps one customer at a time. Teams that handle several chats at once need fewer people. The animation is one random hour, so it will not match the average.',
 });
 function scene(g, w, h, s, waiting, busy, label) {
@@ -150,10 +150,10 @@ function scene(g, w, h, s, waiting, busy, label) {
       y = 34 + Math.floor(i / per) * 104 * z;
     g.globalAlpha = 1;
     person(g, x, y, i + 2, z);
-    g.fillStyle = busy.has(i) ? '#c2185b' : '#cfc3cc';
+    g.fillStyle = busy.has(i) ? '#d7141a' : '#c9c9c9';
     g.fillRect(x - dw * 0.42, y + 44 * z, dw * 0.84, 18 * z);
     if (busy.has(i)) {
-      g.fillStyle = '#3b1035';
+      g.fillStyle = '#111111';
       g.beginPath();
       g.arc(x + 15 * z, y - 2, 5 * z, 0, 7);
       g.fill();
@@ -161,7 +161,7 @@ function scene(g, w, h, s, waiting, busy, label) {
   }
   const top = 34 + rows * 104 * z + 40,
     show = Math.min(waiting, 44);
-  txt(g, `${label}: ${waiting} waiting`, 34, top + 4, 31, 'left', '#3b1035', 700);
+  txt(g, `${label}: ${waiting} waiting`, 34, top + 4, 31, 'left', '#111111', 700);
   for (let i = 0; i < show; i++) person(g, 52 + (i % 22) * 56, top + 46 + Math.floor(i / 22) * 74, i, 0.92);
   const first = Math.floor((s.calls * s.minutes) / 60) + 1,
     list = Array.from({ length: 10 }, (_, i) => first + i),
@@ -173,7 +173,7 @@ function scene(g, w, h, s, waiting, busy, label) {
   list.forEach((k, i) => {
     const y = Math.max(4, (W[i] / max) * (H - 30)),
       x = 30 + i * bw;
-    g.fillStyle = k === s.people ? '#c2185b' : W[i] <= s.goal ? '#8d6b88' : '#e6cbd8';
+    g.fillStyle = k === s.people ? '#d7141a' : W[i] <= s.goal ? '#8a8a8a' : '#ececec';
     g.fillRect(x + 8, base - y, bw - 16, y);
     txt(g, `${k}`, x + bw / 2, h - 18, 25, 'center');
     txt(

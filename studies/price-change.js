@@ -1,6 +1,6 @@
-const txt = (g, t, x, y, size = 24, a = 'left', c = '#1a1a1a', w = 600) => {
+const txt = (g, t, x, y, size = 24, a = 'left', c = '#111111', w = 600) => {
   g.fillStyle = c;
-  g.font = `${w} ${size}px "Bricolage Grotesque", sans-serif`;
+  g.font = `${w} ${size}px "Sofia Sans", sans-serif`;
   g.textAlign = a;
   g.fillText(t, x, y);
 };
@@ -95,7 +95,7 @@ Study({
     return [el('h2', { text: 'Other raises, side by side' }), t];
   },
   draw(g, w, h, s, r) {
-    g.fillStyle = '#ffd400';
+    g.fillStyle = '#ffcf00';
     g.fillRect(0, 0, w, h);
     const next = s.price * (1 + s.change / 100);
     // The tag
@@ -112,13 +112,13 @@ Study({
     g.lineTo(-215, -205);
     g.closePath();
     g.fill();
-    g.fillStyle = '#ffd400';
+    g.fillStyle = '#ffcf00';
     g.beginPath();
     g.arc(0, -228, 26, 0, 7);
     g.fill();
     if (s.change) {
-      txt(g, cash(s.price), 0, -70, 74, 'center', '#6d6d6d', 700);
-      g.strokeStyle = '#d1002c';
+      txt(g, cash(s.price), 0, -70, 74, 'center', '#555555', 700);
+      g.strokeStyle = '#d7141a';
       g.lineWidth = 10;
       const tw = g.measureText(cash(s.price)).width;
       g.beginPath();
@@ -127,7 +127,7 @@ Study({
       g.stroke();
     }
     const label = cash(Math.round(next * 100) / 100);
-    txt(g, label, 0, 90, label.length > 6 ? 100 : 136, 'center', s.change ? '#d1002c' : '#1a1a1a', 800);
+    txt(g, label, 0, 90, label.length > 6 ? 100 : 136, 'center', s.change ? '#d7141a' : '#111111', 800);
     txt(g, 'a month', 0, 150, 36, 'center');
     g.restore();
     // One hundred customers. Those past the limit cost you money.
@@ -135,15 +135,15 @@ Study({
       c = 66,
       gone = Math.round(s.leave),
       lim = r.limit === null ? 0 : Math.max(0, Math.floor(r.limit * 100));
-    txt(g, 'Out of every 100 customers', X, 52, 32, 'left', '#1a1a1a', 700);
+    txt(g, 'Out of every 100 customers', X, 52, 32, 'left', '#111111', 700);
     for (let i = 0; i < 100; i++) {
       const x = X + (i % 10) * c + 24,
         y = 84 + Math.floor(i / 10) * 58 + 20,
         left = i >= 100 - gone,
         bad = left && 100 - i > lim && s.change > 0;
       g.globalAlpha = 1;
-      g.fillStyle = left ? '#ffd400' : '#1a1a1a';
-      g.strokeStyle = bad ? '#d1002c' : '#1a1a1a';
+      g.fillStyle = left ? '#ffcf00' : '#111111';
+      g.strokeStyle = bad ? '#d7141a' : '#111111';
       g.lineWidth = 3.5;
       g.beginPath();
       g.arc(x, y - 9, 9, 0, 7);
@@ -166,7 +166,7 @@ Study({
       720,
       36,
       'left',
-      s.change > 0 && gone > lim ? '#b00025' : '#1a1a1a',
+      s.change > 0 && gone > lim ? '#d7141a' : '#111111',
       700,
     );
   },

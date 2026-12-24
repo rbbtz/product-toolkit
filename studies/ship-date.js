@@ -1,4 +1,4 @@
-const txt = (g, t, x, y, size = 24, a = 'left', c = '#eaf4ff', w = 600) => {
+const txt = (g, t, x, y, size = 24, a = 'left', c = '#ffffff', w = 600) => {
   g.fillStyle = c;
   g.font = `${w} ${size}px "Sofia Sans", sans-serif`;
   g.textAlign = a;
@@ -94,7 +94,7 @@ Study({
     },
   ],
   draw(g, w, h, s, r) {
-    g.fillStyle = '#143a5b';
+    g.fillStyle = '#111111';
     g.fillRect(0, 0, w, h);
     if (!r) return;
     const L = 90,
@@ -102,7 +102,7 @@ Study({
       X = (k) => L + (k / r.span) * (w - L - 40),
       top = Math.max(...r.cone.map((c) => c.high), 1),
       Y = (v) => h - B - (v / top) * (h - B - 50);
-    g.strokeStyle = '#1f4b70';
+    g.strokeStyle = '#555555';
     g.lineWidth = 2;
     for (let k = 0; k <= r.span; k += 2) {
       g.beginPath();
@@ -117,8 +117,8 @@ Study({
       [...r.cone].reverse().forEach((q, k) => g.lineTo(X(r.span - k), Y(q[b])));
       g.fill();
     };
-    band('high', 'low', 'rgba(255,255,255,.2)');
-    band('bad', 'good', 'rgba(255,197,61,.5)');
+    band('high', 'low', 'rgba(255,255,255,.24)');
+    band('bad', 'good', 'rgba(215,20,26,.9)');
     g.strokeStyle = '#fff';
     g.lineWidth = 5;
     g.beginPath();
@@ -135,10 +135,10 @@ Study({
         'center',
       );
     txt(g, `${s.left} left`, 18, Y(s.left) - 14, 24);
-    g.fillStyle = '#eaf4ff';
+    g.fillStyle = '#ffffff';
     g.fillRect(L, h - B, w - L - 40, 3);
     g.setLineDash([14, 10]);
-    g.strokeStyle = '#ff7d6b';
+    g.strokeStyle = '#ff4b3e';
     g.lineWidth = 5;
     g.beginPath();
     g.moveTo(X(s.by), 30);
@@ -153,12 +153,12 @@ Study({
       62,
       27,
       right ? 'right' : 'left',
-      '#ffb0a4',
+      '#ff6a5e',
       700,
     );
     const e = r.at(0.85);
     if (e <= r.span) {
-      g.fillStyle = '#ffc53d';
+      g.fillStyle = '#ffcf00';
       g.beginPath();
       g.arc(X(e), h - B, 17, 0, 7);
       g.fill();
@@ -169,12 +169,12 @@ Study({
         h - B - 32,
         27,
         X(e) > w - 200 ? 'right' : 'center',
-        '#ffc53d',
+        '#ffcf00',
         700,
       );
     }
   },
   caption:
-    'The white line is the middle of 1,500 runs. Half of them stay in the yellow band and 85 in 100 stay in the pale one.',
+    'The white line is the middle of 1,500 runs. Half of them stay in the red band and 85 in 100 stay in the gray one.',
   note: 'Each run draws from your past weeks at random until the work is done. It assumes the coming weeks look like the recent ones. Leave a bad week in the list, because bad weeks happen again.',
 });

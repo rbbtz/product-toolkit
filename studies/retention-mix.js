@@ -1,13 +1,13 @@
-const txt = (g, t, x, y, size = 24, a = 'left', c = '#10343a', w = 600) => {
+const txt = (g, t, x, y, size = 24, a = 'left', c = '#111111', w = 600) => {
   g.fillStyle = c;
-  g.font = `${w} ${size}px "Rubik", sans-serif`;
+  g.font = `${w} ${size}px "Sofia Sans", sans-serif`;
   g.textAlign = a;
   g.fillText(t, x, y);
 };
 const { Mix } = Models,
   pc = (x) => `${(x * 100).toFixed(1)}%`,
   pts = (x) => `${x >= 0 ? '+' : '\u2212'}${Math.abs(x * 100).toFixed(1)} points`,
-  COL = ['#0a7b83', '#f2a33a', '#e4572e', '#6a4c93', '#5b9f3b', '#d9628f'];
+  COL = ['#1746d1', '#ffcf00', '#d7141a', '#111111', '#19a35b', '#ff8fb0'];
 const SAMPLE = [
   { n: 'Invited by a friend', people1: 700, rate1: 62, people2: 520, rate2: 65 },
   { n: 'Search', people1: 900, rate1: 44, people2: 860, rate2: 46 },
@@ -157,22 +157,22 @@ Study({
         W = w / 2 - 120,
         y0 = 70;
       let x = X0;
-      // Each quarter is a tank. Width is the share of signups, and water height is the share still active.
+      // Each quarter is a block. Width is the share of signups, and height is the share still active.
       r.rows.forEach((row, i) => {
         const bw = (row[`people${q}`] / total) * W,
           v = row[`rate${q}`],
           y = (v / 100) * H;
-        g.fillStyle = '#eaf4f3';
+        g.fillStyle = '#ececec';
         g.fillRect(x, y0, bw, H);
         g.fillStyle = COL[i];
         g.beginPath();
         g.moveTo(x, y0 + H);
         g.lineTo(x, y0 + H - y);
-        for (let a = 0; a <= 20; a++) g.lineTo(x + (bw * a) / 20, y0 + H - y + Math.sin(a * 0.9 + i) * 3);
+        for (let a = 0; a <= 20; a++) g.lineTo(x + (bw * a) / 20, y0 + H - y);
         g.lineTo(x + bw, y0 + H);
         g.fill();
-        if (bw > 52) txt(g, `${v}%`, x + bw / 2, y0 + H - y - 16, 28, 'center', '#10343a', 700);
-        g.strokeStyle = '#10343a';
+        if (bw > 52) txt(g, `${v}%`, x + bw / 2, y0 + H - y - 16, 28, 'center', '#111111', 700);
+        g.strokeStyle = '#111111';
         g.lineWidth = 3;
         g.beginPath();
         g.moveTo(x + bw, y0);
@@ -181,7 +181,7 @@ Study({
         x += bw;
       });
       g.lineWidth = 7;
-      g.strokeStyle = '#10343a';
+      g.strokeStyle = '#111111';
       g.lineJoin = 'round';
       g.beginPath();
       g.moveTo(X0, y0 - 20);
@@ -198,13 +198,13 @@ Study({
       g.lineTo(X0 + W + 24, y);
       g.stroke();
       g.setLineDash([]);
-      txt(g, k ? 'This quarter' : 'Last quarter', X0, 34, 28, 'left', '#10343a', 700);
-      txt(g, `Total ${pc(all)}`, X0 + W, 34, 28, 'right', '#10343a', 700);
+      txt(g, k ? 'This quarter' : 'Last quarter', X0, 34, 28, 'left', '#111111', 700);
+      txt(g, `Total ${pc(all)}`, X0 + W, 34, 28, 'right', '#111111', 700);
     });
     let x = 60,
       y = h - 100;
     r.rows.forEach((row, i) => {
-      g.font = '500 26px "Rubik", sans-serif';
+      g.font = '500 26px "Sofia Sans", sans-serif';
       const tw = g.measureText(row.n).width + 76;
       if (x + tw > w - 40) {
         x = 60;
@@ -212,11 +212,11 @@ Study({
       }
       g.fillStyle = COL[i];
       g.fillRect(x, y - 21, 26, 26);
-      txt(g, row.n, x + 38, y, 26, 'left', '#10343a', 500);
+      txt(g, row.n, x + 38, y, 26, 'left', '#111111', 500);
       x += tw;
     });
   },
   caption:
-    "Each tank is a quarter. A group's width is its share of signups, and the water shows how many stayed. The dashed line is the total.",
+    "Each block is a quarter. A group's width is its share of signups, and its height shows how many stayed. The dashed line is the total.",
   note: "The change is split by holding last quarter's signup mix still, then letting it move. Statisticians call this pattern Simpson's paradox. The sample numbers are invented.",
 });
