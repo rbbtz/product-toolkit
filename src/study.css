@@ -544,8 +544,7 @@ body.home::before {
     height: auto;
   }
   body.home::before {
-    opacity: 0.2;
-    width: 80vw;
-    height: 90vw;
+    width: 30vw;
+    height: 32vw;
   }
 }
