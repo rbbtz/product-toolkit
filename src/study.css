@@ -1,3 +1,16 @@
+/* Arial sized to match each web font, so the page does not move when the font arrives. */
+@font-face {
+  font-family: "Archivo Backup";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  font-weight: 400;
+  size-adjust: 97.9%;
+}
+@font-face {
+  font-family: "Archivo Backup";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+  font-weight: 700;
+  size-adjust: 97.2%;
+}
 :root {
   --ink: #15181c;
   --soft: #535a63;
@@ -281,7 +294,7 @@ body.planner {
   --key: #c4252f;
   --line: #c2ccd2;
   --panel: #fff;
-  --font: "Archivo";
+  --font: "Archivo", "Archivo Backup";
 }
 .grid .planner {
   --bg: #e9eef0;
@@ -290,7 +303,7 @@ body.planner {
   --key: #c4252f;
   --line: #c2ccd2;
   --panel: #fff;
-  --font: "Archivo";
+  --font: "Archivo", "Archivo Backup";
 }
 body.radar {
   --bg: #0d2b45;
@@ -449,7 +462,7 @@ body.home {
   --ink: #16181d;
   --soft: #555a66;
   --key: #16181d;
-  --font: "Archivo";
+  --font: "Archivo", "Archivo Backup";
   font-size: 18px;
 }
 .home h1 {
