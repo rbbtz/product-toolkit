@@ -95,8 +95,8 @@ Study({
           'Still active (%)',
           'Signups this quarter',
           'Still active (%)',
-          '',
-        ].map((x) => el('th', x ? { text: x } : { 'aria-label': 'Remove' })),
+          'Remove',
+        ].map((x) => el('th', { text: x })),
       ),
     );
     s.rows.forEach((x, i) =>
