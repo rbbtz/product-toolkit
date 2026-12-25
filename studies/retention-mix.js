@@ -1,4 +1,4 @@
-const txt = (g, t, x, y, size = 24, a = 'left', c = '#111111', w = 600) => {
+const txt = (g, t, x, y, size = 24, a = 'left', c = '#253122', w = 600) => {
   g.fillStyle = c;
   g.font = `${w} ${size}px "Sofia Sans", sans-serif`;
   g.textAlign = a;
@@ -7,7 +7,7 @@ const txt = (g, t, x, y, size = 24, a = 'left', c = '#111111', w = 600) => {
 const { Mix } = Models,
   pc = (x) => `${(x * 100).toFixed(1)}%`,
   pts = (x) => `${x >= 0 ? '+' : '\u2212'}${Math.abs(x * 100).toFixed(1)} points`,
-  COL = ['#1746d1', '#ffcf00', '#d7141a', '#111111', '#19a35b', '#ff8fb0'];
+  COL = ['#437742', '#f5ecc2', '#f48067', '#253122', '#8b9484', '#a5c8d1'];
 const SAMPLE = [
   { n: 'Invited by a friend', people1: 700, rate1: 62, people2: 520, rate2: 65 },
   { n: 'Search', people1: 900, rate1: 44, people2: 860, rate2: 46 },
@@ -162,7 +162,7 @@ Study({
         const bw = (row[`people${q}`] / total) * W,
           v = row[`rate${q}`],
           y = (v / 100) * H;
-        g.fillStyle = '#ececec';
+        g.fillStyle = '#edefe8';
         g.fillRect(x, y0, bw, H);
         g.fillStyle = COL[i];
         g.beginPath();
@@ -171,8 +171,8 @@ Study({
         for (let a = 0; a <= 20; a++) g.lineTo(x + (bw * a) / 20, y0 + H - y);
         g.lineTo(x + bw, y0 + H);
         g.fill();
-        if (bw > 52) txt(g, `${v}%`, x + bw / 2, y0 + H - y - 16, 28, 'center', '#111111', 700);
-        g.strokeStyle = '#111111';
+        if (bw > 52) txt(g, `${v}%`, x + bw / 2, y0 + H - y - 16, 28, 'center', '#253122', 700);
+        g.strokeStyle = '#253122';
         g.lineWidth = 3;
         g.beginPath();
         g.moveTo(x + bw, y0);
@@ -181,7 +181,7 @@ Study({
         x += bw;
       });
       g.lineWidth = 7;
-      g.strokeStyle = '#111111';
+      g.strokeStyle = '#253122';
       g.lineJoin = 'round';
       g.beginPath();
       g.moveTo(X0, y0 - 20);
@@ -198,8 +198,8 @@ Study({
       g.lineTo(X0 + W + 24, y);
       g.stroke();
       g.setLineDash([]);
-      txt(g, k ? 'This quarter' : 'Last quarter', X0, 34, 28, 'left', '#111111', 700);
-      txt(g, `Total ${pc(all)}`, X0 + W, 34, 28, 'right', '#111111', 700);
+      txt(g, k ? 'This quarter' : 'Last quarter', X0, 34, 28, 'left', '#253122', 700);
+      txt(g, `Total ${pc(all)}`, X0 + W, 34, 28, 'right', '#253122', 700);
     });
     let x = 60,
       y = h - 100;
@@ -212,7 +212,7 @@ Study({
       }
       g.fillStyle = COL[i];
       g.fillRect(x, y - 21, 26, 26);
-      txt(g, row.n, x + 38, y, 26, 'left', '#111111', 500);
+      txt(g, row.n, x + 38, y, 26, 'left', '#253122', 500);
       x += tw;
     });
   },

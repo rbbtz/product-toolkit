@@ -94,7 +94,7 @@ Study({
     },
   ],
   draw(g, w, h, s, r) {
-    g.fillStyle = '#111111';
+    g.fillStyle = '#253122';
     g.fillRect(0, 0, w, h);
     if (!r) return;
     const L = 90,
@@ -102,7 +102,7 @@ Study({
       X = (k) => L + (k / r.span) * (w - L - 40),
       top = Math.max(...r.cone.map((c) => c.high), 1),
       Y = (v) => h - B - (v / top) * (h - B - 50);
-    g.strokeStyle = '#555555';
+    g.strokeStyle = '#55604f';
     g.lineWidth = 2;
     for (let k = 0; k <= r.span; k += 2) {
       g.beginPath();
@@ -118,7 +118,7 @@ Study({
       g.fill();
     };
     band('high', 'low', 'rgba(255,255,255,.24)');
-    band('bad', 'good', 'rgba(215,20,26,.9)');
+    band('bad', 'good', 'rgba(244,128,103,.9)');
     g.strokeStyle = '#fff';
     g.lineWidth = 5;
     g.beginPath();
@@ -138,7 +138,7 @@ Study({
     g.fillStyle = '#ffffff';
     g.fillRect(L, h - B, w - L - 40, 3);
     g.setLineDash([14, 10]);
-    g.strokeStyle = '#ff4b3e';
+    g.strokeStyle = '#f48067';
     g.lineWidth = 5;
     g.beginPath();
     g.moveTo(X(s.by), 30);
@@ -153,12 +153,12 @@ Study({
       62,
       27,
       right ? 'right' : 'left',
-      '#ff6a5e',
+      '#f48067',
       700,
     );
     const e = r.at(0.85);
     if (e <= r.span) {
-      g.fillStyle = '#ffcf00';
+      g.fillStyle = '#f5ecc2';
       g.beginPath();
       g.arc(X(e), h - B, 17, 0, 7);
       g.fill();
@@ -169,12 +169,12 @@ Study({
         h - B - 32,
         27,
         X(e) > w - 200 ? 'right' : 'center',
-        '#ffcf00',
+        '#f5ecc2',
         700,
       );
     }
   },
   caption:
-    'The white line is the middle of 1,500 runs. Half of them stay in the red band and 85 in 100 stay in the gray one.',
+    'The white line is the middle of 1,500 runs. Half of them stay in the coral band and 85 in 100 stay in the gray one.',
   note: 'Each run draws from your past weeks at random until the work is done. It assumes the coming weeks look like the recent ones. Leave a bad week in the list, because bad weeks happen again.',
 });

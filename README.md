@@ -26,7 +26,9 @@ A product manager who needs a defensible answer today and does not have an analy
 
 ## How the design works
 
-The set takes its cue from 1920s exhibition posters: black, red, yellow and blue bars, a turned block and tall condensed type. The headline is the answer, so it gets the largest type on the page. Each tool owns one poster color. Big Shoulders sets the headlines and Sofia Sans sets everything else.
+The set takes its cue from 1920s exhibition posters: bold bars, a turned block and tall condensed type. The headline is the answer, so it gets the largest type on the page. Each tool owns one poster color. Big Shoulders sets the headlines and Sofia Sans sets everything else.
+
+The colors come from one set in _A Dictionary of Color Combinations_, which Sanzo Wada began in the 1930s. Every project of mine uses the same set.
 
 ## What else they do
 

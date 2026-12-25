@@ -15,14 +15,14 @@
 :root {
   --font: "Sofia Sans", "Sofia Sans Backup";
   --display: "Big Shoulders", "Big Shoulders Backup";
-  --ink: #15181c;
-  --soft: #535a63;
-  --line: #d4d8dc;
-  --key: #15181c;
+  --ink: #253122;
+  --soft: #55604f;
+  --line: #c9cfc4;
+  --key: #253122;
   --on: #fff;
   --bg: #fff;
   --panel: #fff;
-  --mark: #d8590f;
+  --mark: #f48067;
   color-scheme: light;
 }
 * {
@@ -338,62 +338,62 @@ footer {
 body.planner,
 .grid .planner {
   --bg: #fff;
-  --ink: #111;
-  --soft: #4a4a4a;
-  --key: #d7141a;
+  --ink: #253122;
+  --soft: #55604f;
+  --key: #253122;
   --on: #fff;
-  --line: #111;
+  --line: #253122;
   --panel: #fff;
-  --mark: #d7141a;
-  --form: #d7141a;
+  --mark: #f48067;
+  --form: #f48067;
 }
 body.radar,
 .grid .radar {
-  --bg: #111;
+  --bg: #253122;
   --ink: #fff;
   --soft: #fff;
-  --key: #ffcf00;
-  --on: #111;
-  --line: #6a6a6a;
-  --panel: #111;
-  --mark: #ffcf00;
-  --form: #ffcf00;
+  --key: #f5ecc2;
+  --on: #253122;
+  --line: #8b9484;
+  --panel: #253122;
+  --mark: #f5ecc2;
+  --form: #f5ecc2;
 }
 body.tag,
 .grid .tag {
-  --bg: #ffcf00;
-  --ink: #111;
-  --soft: #111;
-  --key: #111;
+  --bg: #f5ecc2;
+  --ink: #253122;
+  --soft: #253122;
+  --key: #253122;
   --on: #fff;
-  --line: #111;
+  --line: #253122;
   --panel: #fff;
-  --mark: #d7141a;
-  --form: #111;
+  --mark: #f48067;
+  --form: #253122;
 }
 body.bucket,
 .grid .bucket {
-  --bg: #1746d1;
+  --bg: #437742;
   --ink: #fff;
   --soft: #fff;
   --key: #fff;
-  --on: #1746d1;
-  --line: #8ea8f5;
-  --panel: #1746d1;
-  --mark: #ffcf00;
-  --form: #ffcf00;
+  --on: #437742;
+  --line: #9cc48f;
+  --panel: #437742;
+  --mark: #f5ecc2;
+  --form: #f5ecc2;
 }
 body.line,
 .grid .line {
-  --bg: #d7141a;
-  --ink: #fff;
-  --soft: #fff;
-  --key: #111;
+  --bg: #f48067;
+  --ink: #253122;
+  --soft: #253122;
+  --key: #253122;
   --on: #fff;
-  --line: #fff;
-  --panel: #d7141a;
+  --line: #253122;
+  --panel: #f48067;
   --mark: #fff;
-  --form: #111;
+  --form: #253122;
 }
 h1 {
   font-weight: 900;
@@ -407,7 +407,7 @@ body.planner .cap,
 body.bucket .cap,
 body.line .cap {
   padding: 0 18px 14px;
-  color: #333;
+  color: #55604f;
 }
 body.bucket .more input {
   min-width: 90px;
@@ -415,23 +415,23 @@ body.bucket .more input {
 body.bucket option,
 body.radar option,
 body.line option {
-  color: #111;
+  color: #253122;
   background: #fff;
 }
 body.planner {
-  border-top: 26px solid #d7141a;
+  border-top: 26px solid #f48067;
 }
 body.radar {
-  border-top: 26px solid #ffcf00;
+  border-top: 26px solid #f5ecc2;
 }
 body.tag {
-  border-top: 26px solid #d7141a;
+  border-top: 26px solid #f48067;
 }
 body.bucket {
-  border-top: 26px solid #ffcf00;
+  border-top: 26px solid #f5ecc2;
 }
 body.line {
-  border-top: 26px solid #111;
+  border-top: 26px solid #253122;
 }
 /* The first page */
 .grid {
@@ -458,10 +458,10 @@ body.line {
   text-decoration: underline;
 }
 body.home {
-  --bg: #fff;
-  --ink: #111;
-  --soft: #444;
-  --key: #111;
+  --bg: #437742;
+  --ink: #fff;
+  --soft: #fff;
+  --key: #fff;
   font-size: 19px;
   position: relative;
 }
@@ -484,11 +484,11 @@ body.home::before {
   background: linear-gradient(
     118deg,
     #0000 0 42%,
-    #1746d1 42% 51%,
+    #a5c8d1 42% 51%,
     #0000 51% 53%,
-    #d7141a 53% 74%,
+    #f48067 53% 74%,
     #0000 74% 76%,
-    #ffcf00 76%
+    #f5ecc2 76%
   );
 }
 .home .lede {
@@ -547,4 +547,9 @@ body.home::before {
     width: 30vw;
     height: 32vw;
   }
+}
+.home .grid .bucket {
+  --bg: #a5c8d1;
+  --ink: #253122;
+  --soft: #253122;
 }

@@ -1,4 +1,4 @@
-const txt = (g, t, x, y, size = 24, a = 'left', c = '#111111', w = 600) => {
+const txt = (g, t, x, y, size = 24, a = 'left', c = '#253122', w = 600) => {
   g.fillStyle = c;
   g.font = `${w} ${size}px "Sofia Sans", sans-serif`;
   g.textAlign = a;
@@ -95,7 +95,7 @@ Study({
     return [el('h2', { text: 'Other raises, side by side' }), t];
   },
   draw(g, w, h, s, r) {
-    g.fillStyle = '#ffcf00';
+    g.fillStyle = '#f5ecc2';
     g.fillRect(0, 0, w, h);
     const next = s.price * (1 + s.change / 100);
     // The tag
@@ -112,13 +112,13 @@ Study({
     g.lineTo(-215, -205);
     g.closePath();
     g.fill();
-    g.fillStyle = '#ffcf00';
+    g.fillStyle = '#f5ecc2';
     g.beginPath();
     g.arc(0, -228, 26, 0, 7);
     g.fill();
     if (s.change) {
-      txt(g, cash(s.price), 0, -70, 74, 'center', '#555555', 700);
-      g.strokeStyle = '#d7141a';
+      txt(g, cash(s.price), 0, -70, 74, 'center', '#55604f', 700);
+      g.strokeStyle = '#f48067';
       g.lineWidth = 10;
       const tw = g.measureText(cash(s.price)).width;
       g.beginPath();
@@ -127,7 +127,7 @@ Study({
       g.stroke();
     }
     const label = cash(Math.round(next * 100) / 100);
-    txt(g, label, 0, 90, label.length > 6 ? 100 : 136, 'center', s.change ? '#d7141a' : '#111111', 800);
+    txt(g, label, 0, 90, label.length > 6 ? 100 : 136, 'center', s.change ? '#a63a22' : '#253122', 800);
     txt(g, 'a month', 0, 150, 36, 'center');
     g.restore();
     // One hundred customers. Those past the limit cost you money.
@@ -135,15 +135,15 @@ Study({
       c = 66,
       gone = Math.round(s.leave),
       lim = r.limit === null ? 0 : Math.max(0, Math.floor(r.limit * 100));
-    txt(g, 'Out of every 100 customers', X, 52, 32, 'left', '#111111', 700);
+    txt(g, 'Out of every 100 customers', X, 52, 32, 'left', '#253122', 700);
     for (let i = 0; i < 100; i++) {
       const x = X + (i % 10) * c + 24,
         y = 84 + Math.floor(i / 10) * 58 + 20,
         left = i >= 100 - gone,
         bad = left && 100 - i > lim && s.change > 0;
       g.globalAlpha = 1;
-      g.fillStyle = left ? '#ffcf00' : '#111111';
-      g.strokeStyle = bad ? '#d7141a' : '#111111';
+      g.fillStyle = left ? '#f5ecc2' : '#253122';
+      g.strokeStyle = bad ? '#f48067' : '#253122';
       g.lineWidth = 3.5;
       g.beginPath();
       g.arc(x, y - 9, 9, 0, 7);
@@ -166,11 +166,11 @@ Study({
       720,
       36,
       'left',
-      s.change > 0 && gone > lim ? '#d7141a' : '#111111',
+      s.change > 0 && gone > lim ? '#f48067' : '#253122',
       700,
     );
   },
   caption:
-    'Outlined figures are the customers you expect to leave. Red ones are past the point where the raise pays for itself.',
+    'Outlined figures are the customers you expect to leave. Coral ones are past the point where the raise pays for itself.',
   note: 'This looks at one month and assumes the cost per customer stays the same. It leaves out customers who move to a cheaper plan and the effect on new sales. Compare the limit with how many left after past price changes.',
 });
